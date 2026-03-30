@@ -1,0 +1,206 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Silicon Onion - Satirical News Generator</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <!-- Preload audio files -->
+  <link rel="preload" href="rustle.wav" as="audio">
+  <link rel="preload" href="rustle2.wav" as="audio">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 class="masthead">The Silicon Onion</h1>
+      <div class="date-banner">
+        <span class="volume">Vol. CLXIV... No. 56,789</span>
+        <span id="date"></span>
+        <span class="price">Price: 2 Bitcoins</span>
+      </div>
+      <div class="tagline">Digital Satire for the Modern Age - Est. 2025: Now with more AI Labor!</div>
+    </header>
+
+    <main>
+      <div class="customization-panel">
+        <h3>Customize Your Reading Experience</h3>
+        <div class="theme-selector">
+          <button class="theme-btn active" data-theme="classic">Classic</button>
+          <button class="theme-btn" data-theme="modern">Modern</button>
+          <button class="theme-btn" data-theme="dark">Evening Edition</button>
+        </div>
+
+        <div class="customize-controls">
+          <div class="control-group">
+            <h4>Article Style</h4>
+            <div class="article-style-selector">
+              <button class="style-btn active" data-style="breaking">Breaking News</button>
+              <button class="style-btn" data-style="opinion">Opinion</button>
+              <button class="style-btn" data-style="investigative">Investigative</button>
+              <button class="style-btn" data-style="local">Local News</button>
+              <button class="style-btn" data-style="science">Science</button>
+              <button class="style-btn" data-style="entertainment">Entertainment</button>
+              <button class="style-btn" data-style="tech">Tech News</button>
+              <button class="style-btn" data-style="tabloid">Tabloid</button>
+              <button class="style-btn" data-style="business">Business</button>
+              <button class="style-btn" data-style="sports">Sports</button>
+              <button class="style-btn" data-style="culture">Culture</button>
+              <button class="style-btn" data-style="world">World News</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <h4>Article Length (Words)</h4>
+            <div class="range-wrapper">
+              <input type="range" id="articleLength" min="100" max="3500" step="50" value="500">
+              <span class="range-value" id="lengthValue">500 words</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <h4>AI Creativity <span class="temperature-display" id="temperatureValue">1.0</span></h4>
+            <div class="range-wrapper">
+              <input type="range" id="temperature" min="0" max="1" step="0.1" value="1.0">
+              <span class="range-value">(0=Strict, 1=Chaos)</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <h4>Writing Style</h4>
+            <select id="writingStyle">
+              <option value="formal">Professional & Formal</option>
+              <option value="casual">Casual & Conversational</option>
+              <option value="academic">Academic & Verbose</option>
+              <option value="sensational">Sensationalist</option>
+              <option value="poetic">Poetically Verbose</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <h4>Professional Mode</h4>
+            <select id="professionalMode">
+              <option value="satirical">Satirical (Default)</option>
+              <option value="lighthearted">Lighthearted Professional</option>
+              <option value="professional">Strict Professional</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <h4>Tone</h4>
+            <select id="tonePicker">
+              <option value="deadpan">Deadpan</option>
+              <option value="absurdist">Absurdist</option>
+              <option value="satirical">Satirical</option>
+              <option value="dramatic">Over-Dramatic</option>
+              <option value="conspiracy">Conspiracy Theory</option>
+              <option value="whimsical">Whimsical</option>
+              <option value="sarcastic">Extremely Sarcastic</option>
+              <option value="philosophical">Existential Crisis</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <h4>Realistic News Source</h4>
+            <select id="newsSourcePicker">
+              <option value="none">None (Generic News Style)</option>
+              <option value="nytimes">The New York Times</option>
+              <option value="bbc">BBC News</option>
+              <option value="guardian">The Guardian</option>
+              <option value="reuters">Reuters</option>
+              <option value="ap">Associated Press</option>
+              <option value="cnn">CNN</option>
+              <option value="foxnews">Fox News</option>
+              <option value="wsj">The Wall Street Journal</option>
+              <option value="economist">The Economist</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <h4>Humor Style</h4>
+            <select id="humorStylePicker">
+              <option value="punBased">Pun-Based</option>
+              <option value="observational">Observational</option>
+              <option value="slapstick">Slapstick</option>
+              <option value="darkHumor">Dark Humor</option>
+              <option value="surreal">Surreal</option>
+              <option value="ironic">Ironic</option>
+              <option value="topical">Topical/Current Events</option>
+              <option value="characterBased">Character-Based</option>
+              <option value="selfDeprecating">Self-Deprecating</option>
+              <option value="blueComedy">Blue Comedy (Risqué)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <h4>Extra Elements</h4>
+            <div class="checkbox-group">
+              <label><input type="checkbox" id="includeQuotes" checked> Include Quotes</label>
+              <label><input type="checkbox" id="includeStatistics"> Include Made-up Statistics</label>
+              <label><input type="checkbox" id="includeExperts"> Include Expert Commentary</label>
+              <label><input type="checkbox" id="includeLists"> Include Numbered Lists</label>
+              <label><input type="checkbox" id="includeDefinitions"> Include Definitions of Terms</label>
+              <label><input type="checkbox" id="includeBreakingNewsAlert"> Breaking News Alert</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="input-section">
+        <h2>Submit Your Story Prompt</h2>
+        <div class="prompt-controls">
+          <input type="text" id="prompt" placeholder="What's newsworthy today? Enter any topic...">
+          <button id="randomPrompt" class="secondary-btn">Random Topic</button>
+          <button id="grapeButton" class="grape-btn">
+            <img src="ripe-red-wet-grape-isolated-png.webp" alt="Grape" class="grape-img">
+          </button>
+        </div>
+        <button id="generate">Generate Breaking News</button>
+      </div>
+
+      <div class="output-section">
+        <div id="loading" class="hidden">
+          <svg class="newspaper" viewBox="0 0 100 100" width="100" height="100">
+            <rect class="paper" x="10" y="10" width="80" height="80" rx="5"/>
+            <line class="text-line" x1="20" y1="30" x2="80" y2="30"/>
+            <line class="text-line" x1="20" y1="45" x2="80" y2="45"/>
+            <line class="text-line" x1="20" y1="60" x2="60" y2="60"/>
+          </svg>
+          <p>Our finest AI journalists are investigating your story...</p>
+        </div>
+        <article id="article">
+          <h2 id="headline"></h2>
+          <div class="meta">
+            <span class="author">By DeepChuckle-3000, Chief AI Correspondent</span>
+            <br>
+            <span class="department">SILICON VALLEY GAZETTE</span> - <span id="articleDate"></span>
+          </div>
+          <p id="content"></p>
+          <div class="article-actions">
+            <button id="saveArticle" class="save-btn">Save Article</button>
+            <button id="copyArticle" class="copy-btn">Copy to Clipboard</button>
+            <button id="shareArticle" class="share-btn">Share</button>
+            <button id="printArticle" class="print-btn">Print</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="saved-articles-section">
+        <h3>
+          <span>Saved Articles</span>
+          <button id="toggleSaved" class="toggle-saved-btn">Show/Hide</button>
+        </h3>
+        <div id="savedArticlesList" class="saved-articles-list hidden">
+          <p class="no-saved">No saved articles yet</p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>Published daily by our tireless AI journalists • All articles are satirical and generated by artificial intelligence</p>
+      <p>The Silicon Onion 2024 • No humans were replaced in the making of this newspaper</p>
+    </footer>
+  </div>
+  <script type="module" src="script.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
